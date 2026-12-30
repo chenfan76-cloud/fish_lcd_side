@@ -1,0 +1,77 @@
+menu "Fish LCD Configuration"
+
+    config LCD_SPI_HOST_NUM
+        int "SPI Host Number (1=SPI2_HOST, 2=SPI3_HOST)"
+        range 1 2
+        default 1
+        help
+            SPI2_HOST is 1, SPI3_HOST is 2 on ESP32-S3.
+
+    config LCD_PIXEL_CLOCK_MHZ
+        int "SPI Pixel Clock (MHz)"
+        range 10 80
+        default 20
+        help
+            SPI clock frequency in MHz for ST7789 LCD.
+
+    config LCD_PIN_MOSI
+        int "LCD MOSI (SDA) GPIO"
+        range -1 48
+        default 11
+
+    config LCD_PIN_SCLK
+        int "LCD SCLK (SCL) GPIO"
+        range -1 48
+        default 12
+
+    config LCD_PIN_CS
+        int "LCD CS GPIO (-1 if not used)"
+        range -1 48
+        default 48
+
+    config LCD_PIN_DC
+        int "LCD DC (RS) GPIO"
+        range -1 48
+        default 47
+
+    config LCD_PIN_RST
+        int "LCD RST GPIO (-1 if not used)"
+        range -1 48
+        default 21
+
+    config LCD_PIN_BL
+        int "LCD Backlight GPIO (-1 if always on)"
+        range -1 48
+        default 40
+
+    config LCD_BL_ACTIVE_HIGH
+        bool "Backlight active high"
+        default y
+
+    config LCD_INVERT_COLOR
+        bool "Invert LCD colors (typical for ST7789 IPS)"
+        default y
+
+    config LCD_MIRROR_X
+        bool "Mirror X axis"
+        default y
+
+    config LCD_MIRROR_Y
+        bool "Mirror Y axis"
+        default n
+
+    config LCD_SWAP_XY
+        bool "Swap X and Y axes"
+        default y
+
+    config LCD_OFFSET_X
+        int "X pixel offset"
+        range 0 240
+        default 0
+
+    config LCD_OFFSET_Y
+        int "Y pixel offset"
+        range 0 240
+        default 0
+
+endmenu
