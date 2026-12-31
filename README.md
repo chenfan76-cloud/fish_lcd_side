@@ -20,6 +20,24 @@
 | RST | `21` | 复位 |
 | BL | `40` | 背光 |
 
+## 更新日志
+
+### v1.0.1
+- **新增 SoftAP 手机网页配网与 NVS 持久化**（[wifista.c](components/WIFISTA/wifista.c)）：
+  - 上电优先读取 NVS 中保存的 WiFi 名称与密码，已保存则自动连接 STA；失败多次自动回退到配网模式。
+  - 未配置时自动开启无密码热点 `FISH_LCD_SETUP` 并启动 HTTP 服务 `http://192.168.4.1`，支持手机端提交 2.4GHz WiFi 信息。
+- **新增开机配网二维码引导页**（[wifi_ui.c](components/WIFI_UI/wifi_ui.c)）：
+  - 内置 ISO/IEC 18004 QR Code Version 2-L (25x25) 编码器，上电显示 `WIFI SETUP` 提示、`http://192.168.4.1` 二维码及热点名称，配网并联网成功后自动同步 NTP 时间并进入水族馆主画面。
+- **画面细节优化**（[fish_anim.c](components/FISH_ANIM/fish_anim.c)）：
+  - 加粗小丑鱼白色条纹两侧及尾鳍边缘的黑色描边。
+  - 调整蝠鲼躯干绘制顺序并统一波浪相位着色，消除正常游动时身体与翼根结合处的分界线。
+
+## 手机配网说明
+1. 首次上电后，屏幕显示 `WIFI SETUP` 与二维码。
+2. 手机连接热点 `FISH_LCD_SETUP`（无密码），扫码或访问 `http://192.168.4.1`。
+3. 填写 2.4GHz WiFi 名称与密码并点击「保存并连接」。
+4. 联网成功后自动同步北京时间并进入水族馆画面。
+
 ## 编译与烧录
 ```powershell
 idf.py build

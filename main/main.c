@@ -15,6 +15,7 @@
 #include "lcd.h"
 #include "myntc.h"
 #include "nvs_flash.h"
+#include "wifi_ui.h"
 #include "wifista.h"
 
 static const char *TAG = "app_main";
@@ -44,9 +45,27 @@ void app_main(void)
     /* 2. 初始化 SPI 总线、ST7789 液晶屏与内部 DMA 帧缓冲 */
     ESP_ERROR_CHECK(lcd_init());
 
-    /* 3. 初始化 WiFi STA 并启动 NTP 网络时间同步 */
+    /* 3. 初始化 WiFi（若未配网则开启 SoftAP 配网热点 FISH_LCD_SETUP） */
 #if SHOW_CLOCK_BG
     wifista_init();
+
+    /* 开机配网引导页：未联网成功前显示手机配网提示与 URL 二维码 */
+    int last_state = -1;
+    while (!wifista_is_connected()) {
+        int cur_state = (int)wifista_get_state();
+        if (cur_state != last_state) {
+            uint16_t *fb = lcd_get_framebuffer();
+            wifi_ui_render(fb,
+                           wifista_get_ap_ssid(),
+                           wifista_get_config_url(),
+                           cur_state == WIFI_STATE_CONNECTING);
+            ESP_ERROR_CHECK(lcd_flush());
+            last_state = cur_state;
+        }
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+
+    /* 配网/联网成功后启动 NTP 网络时间同步 */
     myntc_init();
 #endif
 
